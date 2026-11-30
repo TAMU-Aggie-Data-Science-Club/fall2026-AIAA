@@ -514,6 +514,9 @@ def run_simulation(parking_altitude_km, num_intermediate_burns,
 #     Plotting     #
 ####################
 def plot_trajectory(results, out_path="translunar_trajectory.png"):
+
+    """ Plots output trajectory in 2D with x-axis and y-axis of LU 
+    """
     mu = results["mu"]
     traj = results["trajectory"]
 
@@ -543,10 +546,6 @@ def plot_trajectory(results, out_path="translunar_trajectory.png"):
 
     # Burn points (fan the annotations out so overlapping burns at nearly
     # the same perigee point remain legible)
-    # Note: deliberately no `arrowprops` here — on some matplotlib/Python
-    # combinations (e.g. older matplotlib on Python 3.14) annotate() with
-    # arrowprops triggers a RecursionError inside Path.__deepcopy__. A plain
-    # text offset avoids that entirely.
     for i, (bx, by, label) in enumerate(results["burn_points"]):
         ax.scatter([bx], [by], s=45, color="tab:red", zorder=6)
         ax.annotate(label, (bx, by), fontsize=7, xytext=(14, -14 - 30 * i),
@@ -554,7 +553,7 @@ def plot_trajectory(results, out_path="translunar_trajectory.png"):
 
     ax.set_xlabel("x  [LU = 384400 km]")
     ax.set_ylabel("y  [LU = 384400 km]")
-    ax.set_title("Translunar Injection Trajectory — Earth-Moon CR3BP (rotating frame)", pad=14)
+    ax.set_title("Lunar Transfer Trajectory — Earth-Moon CR3BP (rotating frame)", pad=14)
     ax.set_aspect("equal", adjustable="box")
     ax.legend(loc="lower left", fontsize=9, framealpha=0.9)
     ax.grid(alpha=0.3)
@@ -566,6 +565,7 @@ def plot_trajectory(results, out_path="translunar_trajectory.png"):
     fig.tight_layout()
     fig.savefig(out_path, dpi=150)
     plt.close(fig)
+    
     return out_path
 
 
